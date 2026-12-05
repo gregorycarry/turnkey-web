@@ -17,6 +17,8 @@ export interface Listing {
   kind: "trespasse" | "walls";
   category: "fb" | "commerce" | "atypical";
   price?: string;
+  /** Mandate concluded: card/page show a "sold" state and the request form is hidden. */
+  sold?: boolean;
   description?: string;
   images?: ListingImage[];
   /** Absolute URL to a 1200x630 image used for social-share previews (WhatsApp, etc). */
@@ -235,7 +237,7 @@ export function getListings(lang: Lang): Listing[] {
       zone: tr("Chaves · Norte de Portugal", "Chaves · nord du Portugal", "Chaves · Northern Portugal"),
       kind: "trespasse" as const,
       category: "fb" as const,
-      price: "75 000 €",
+      sold: true,
       ogImage: "https://turnkey.pt/listings/tk-2026-005/og.jpg",
       description: tr(
         "No coração do centro histórico de Chaves, um restaurante de tapas que é também galeria de arte. Paredes de granito à vista, vigas de madeira, balcão em mármore e cozinha à vista da sala criam um ambiente quente e autêntico, onde quadros e cerâmicas fazem parte da experiência. São 80 m² e 48 lugares no interior, em duas salas distintas, com cozinha equipada e equipamento da empresa incluído. Aberto desde junho de 2026, é um conceito com identidade própria, pronto a ser continuado por quem quiser explorar um espaço com carácter.",
